@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.build/
+DerivedData/
+Pods/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Claude Code
+.claude.json
+.claude/settings.local.json
+
+# IDE
+.vscode/
+.idea/
+*.xcuserdata/
+*.xcworkspace/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.ipa
+*.app
+staticfiles/
+db.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test
+coverage/
+.coverage
+.nyc_output/
+
+# Media processing temp files
+tmp/
+temp/
+uploads/
