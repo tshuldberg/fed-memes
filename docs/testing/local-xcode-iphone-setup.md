@@ -50,6 +50,9 @@ Set the iOS API base URL to:
 - `http://<LAN_IP>:8000` for physical iPhone testing
 - `http://127.0.0.1:8000` for simulator testing
 
+Configure it in Xcode Build Settings for the `FedMemesMessages` target:
+- `FED_MEMES_API_BASE_URL`
+
 ## Step 4: Deploy to iPhone
 1. Unlock iPhone and trust this computer.
 2. In Xcode, choose your connected iPhone as the run target.

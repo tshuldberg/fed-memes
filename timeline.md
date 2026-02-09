@@ -332,3 +332,115 @@
 ### Next Steps
 - [ ] Run `poetry run make seed` to populate development content
 - [ ] Run `poetry run make verify-storage` after R2 credentials are configured
+
+---
+
+## 2026-02-09 - Stage 1 Smoke Run
+
+**Session Type**: Validation/Smoke
+**Participants**: Trey + Codex
+**Commits**: None
+
+### Objectives
+- Execute Stage 1 smoke flow:
+  - `make seed`
+  - `make verify-storage`
+  - run server and verify key routes (`/api/docs/`, `/api/v1/memes/`, `/admin/`)
+
+### Changes Made
+- Executed:
+  - `poetry run make seed` (`Seeded 50 memes.`)
+  - `poetry run make verify-storage` (local storage path check passed)
+- Performed HTTP smoke checks on running Django server (SQLite-backed in this environment):
+  - `/api/docs/` → `200`
+  - `/api/v1/memes/` → `200`
+  - `/admin/` → `302` redirect to `/admin/login/?next=/admin/` (expected for unauthenticated access)
+
+### Validation
+- ✅ Seeding completed
+- ✅ Storage verification command completed
+- ✅ API docs/list route responses confirmed
+- ✅ Admin redirect behavior confirmed
+
+### Next Steps
+- [ ] Run the same server route smoke from local terminal with PostgreSQL-backed runtime
+- [ ] Configure R2 credentials and re-run `make verify-storage` against remote storage
+
+---
+
+## 2026-02-09 - PostgreSQL Runtime Smoke Verification
+
+**Session Type**: Validation/Smoke
+**Participants**: Trey + Codex
+**Commits**: None
+
+### Objectives
+- Confirm Stage 1 HTTP smoke endpoints under PostgreSQL-backed runtime.
+
+### Changes Made
+- Ran server smoke checks for:
+  - `/api/docs/`
+  - `/api/v1/memes/`
+  - `/admin/`
+- Verified endpoint behavior from server logs and HTTP headers.
+
+### Validation
+- ✅ `/api/docs/` returned `200`
+- ✅ `/api/v1/memes/` returned `200`
+- ✅ `/admin/` returned `302` redirect to login (`/admin/login/?next=/admin/`) for unauthenticated request
+
+### Next Steps
+- [ ] Configure Cloudflare R2 credentials in `.env`
+- [ ] Run `poetry run make verify-storage` against R2-backed storage
+- [ ] Begin Stage 2 scaffolding from `docs/plan/02-imessage-mvp.md`
+
+---
+
+## 2026-02-09 - Stage 2 iMessage MVP Scaffold + Hardening
+
+**Session Type**: Development/Validation
+**Participants**: Trey + Codex
+**Commits**: None
+
+### Objectives
+- Stand up Stage 2 iMessage project scaffold and close key hardening gaps.
+- Ensure simulator build/test path is green.
+- Keep tester onboarding docs aligned with the iOS build configuration flow.
+
+### Changes Made
+- Scaffolded iOS project using XcodeGen with targets:
+  - `FedMemes`
+  - `FedMemesMessages`
+  - `FedMemesTests`
+- Added iMessage extension structure:
+  - `MessagesViewController`, views, networking, models, cache, shared constants/preferences
+  - XCTest coverage for endpoint URL building, model decoding, and search cache behavior
+- Added app group entitlements:
+  - `FedMemes/FedMemes/FedMemes.entitlements`
+  - `FedMemes/FedMemesMessages/FedMemesMessages.entitlements`
+- Added configurable API URL setting:
+  - `FED_MEMES_API_BASE_URL` in app and extension Info/build settings
+- Hardened extension behavior:
+  - fixed build blocker (`selectedConversation` -> `activeConversation`)
+  - added category loading + selection state
+  - added paginated feed loading with cursor support
+  - added pull-to-refresh and near-bottom infinite scroll trigger
+  - added empty/error messaging states in grid
+  - added thumbnail loading via Nuke with in-memory cache
+  - added media download + `insertAttachment` send flow for meme insertion
+  - added best-effort share tracking call
+- Updated testing docs for the new API URL build setting:
+  - `docs/testing/technical-tester-setup.md`
+  - `docs/testing/local-xcode-iphone-setup.md`
+
+### Validation
+- ✅ `xcodegen generate` completed
+- ✅ `xcodebuild -project FedMemes.xcodeproj -scheme FedMemesMessages -sdk iphonesimulator -configuration Debug build CODE_SIGNING_ALLOWED=NO`
+- ✅ `xcodebuild -project FedMemes.xcodeproj -scheme FedMemes -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.2' test CODE_SIGNING_ALLOWED=NO`
+- ⚠️ Non-blocking warning observed during build/test:
+  - `appintentsmetadataprocessor ... Metadata extraction skipped. No AppIntents.framework dependency found.`
+
+### Next Steps
+- [ ] Run extension manually in Messages simulator and on a connected iPhone
+- [ ] Verify end-to-end send behavior against a reachable API host with real media URLs
+- [ ] Prepare first TestFlight build once signing/team identifiers are finalized

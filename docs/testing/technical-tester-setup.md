@@ -58,6 +58,10 @@ Find LAN IP:
 ipconfig getifaddr en0
 ```
 
+Set the value in Xcode under target Build Settings:
+- `FedMemesMessages` target
+- user-defined setting `FED_MEMES_API_BASE_URL`
+
 ### Build + Test Flow
 1. In Xcode, pick the `FedMemesMessages` scheme.
 2. Select simulator or connected iPhone as target.
