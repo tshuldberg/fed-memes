@@ -1,4 +1,9 @@
-PYTHON ?= python3
+POETRY ?= poetry
+PYTHON ?= $(POETRY) run python
+PYTEST ?= $(POETRY) run pytest
+RUFF ?= $(POETRY) run ruff
+BLACK ?= $(POETRY) run black
+ISORT ?= $(POETRY) run isort
 
 .PHONY: dev test lint format migrate makemigrations seed verify-storage docker-up docker-down
 
@@ -6,16 +11,16 @@ dev:
 	$(PYTHON) manage.py runserver
 
 test:
-	pytest --cov=. --cov-report=term-missing
+	$(PYTEST) --cov=. --cov-report=term-missing
 
 lint:
-	ruff check .
-	black --check .
-	isort --check-only .
+	$(RUFF) check .
+	$(BLACK) --check .
+	$(ISORT) --check-only .
 
 format:
-	black .
-	isort .
+	$(BLACK) .
+	$(ISORT) .
 
 migrate:
 	$(PYTHON) manage.py migrate

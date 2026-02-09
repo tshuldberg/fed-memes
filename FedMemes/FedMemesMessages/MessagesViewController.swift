@@ -21,6 +21,13 @@ final class MessagesViewController: MSMessagesAppViewController {
     private var isFetching = false
     private var isSending = false
     private var currentRequestID = UUID()
+    private var hasRequestedExpanded = false
+
+    override func loadView() {
+        let rootView = UIView(frame: UIScreen.main.bounds)
+        rootView.backgroundColor = .systemBackground
+        view = rootView
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,6 +43,14 @@ final class MessagesViewController: MSMessagesAppViewController {
     override func willTransition(to presentationStyle: MSMessagesAppPresentationStyle) {
         super.willTransition(to: presentationStyle)
         updateColumns(for: presentationStyle)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if presentationStyle == .compact, !hasRequestedExpanded {
+            hasRequestedExpanded = true
+            requestPresentationStyle(.expanded)
+        }
     }
 
     private func configureLayout() {

@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -24,6 +24,7 @@
 		6F1B5E587978842C6EFEDF76 /* TrendingHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A9E219A9D7C99A6DF17D3E /* TrendingHeader.swift */; };
 		713798145D33DF454C754381 /* APIEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD89D0C7566E58FC766E37E /* APIEndpoints.swift */; };
 		7D41693B926B537BDF2A896C /* MemeModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F6253CD22ED767CD5F53EA /* MemeModelTests.swift */; };
+		926E9F4ED10B3AE297B91D93 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DF2F440051B31729F5C2A56F /* LaunchScreen.storyboard */; };
 		9A6C9177E056E0A87F853449 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B5546ECF6B45E5E02334AB /* APIClient.swift */; };
 		9F5879E249CFB57A6526C51E /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF6AAED6A54CEC45395FBCC /* LoadingView.swift */; };
 		A8806BDBCA5ECF484DF9F9F5 /* SearchCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A379EB23561E084A765BFC /* SearchCache.swift */; };
@@ -74,7 +75,7 @@
 
 /* Begin PBXFileReference section */
 		10A9E219A9D7C99A6DF17D3E /* TrendingHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendingHeader.swift; sourceTree = "<group>"; };
-		1651116859D752436F1AB472 /* FedMemesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FedMemesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1651116859D752436F1AB472 /* FedMemesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FedMemesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		177FB24E402308B7173ED618 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		1E2E44F326BF9AB5401B824C /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
 		34684B8BDF48029BAF352E86 /* SearchCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCacheTests.swift; sourceTree = "<group>"; };
@@ -83,18 +84,19 @@
 		46E83147300A29DAD3F8300E /* MemeGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemeGridView.swift; sourceTree = "<group>"; };
 		4A091A944DEE51DCC269CC61 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		4C29EEFCF3AD6AAD382E0A98 /* FedMemesMessages.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FedMemesMessages.entitlements; sourceTree = "<group>"; };
-		4D8B0B72F0459246B9FF0ECD /* FedMemes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FedMemes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D8B0B72F0459246B9FF0ECD /* FedMemes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FedMemes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		53F6253CD22ED767CD5F53EA /* MemeModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemeModelTests.swift; sourceTree = "<group>"; };
 		5BF6AAED6A54CEC45395FBCC /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		5FB9EFD3B856B2982CC46DE1 /* SearchResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResult.swift; sourceTree = "<group>"; };
 		6FD89D0C7566E58FC766E37E /* APIEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEndpoints.swift; sourceTree = "<group>"; };
 		9AA419C382B9F6E914425499 /* MemeGridCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemeGridCell.swift; sourceTree = "<group>"; };
-		A76F781116FB65E543367710 /* FedMemesMessages.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FedMemesMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A76F781116FB65E543367710 /* FedMemesMessages.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FedMemesMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC8EE2C37E62129F46687577 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		BED07D672833B98919670AAE /* SearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
 		C4AE34C883DD96DBF9569AA3 /* FedMemes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FedMemes.entitlements; sourceTree = "<group>"; };
 		CF1362814C42FA654D105E65 /* APIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientTests.swift; sourceTree = "<group>"; };
 		D5B5546ECF6B45E5E02334AB /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		DF2F440051B31729F5C2A56F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		E4A379EB23561E084A765BFC /* SearchCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCache.swift; sourceTree = "<group>"; };
 		F4A33501EBBFCBCC3DAE06DD /* MemeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemeResponse.swift; sourceTree = "<group>"; };
 		F948FC38DA7AF7F6DA592A82 /* UserPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferences.swift; sourceTree = "<group>"; };
@@ -211,6 +213,7 @@
 			children = (
 				AC8EE2C37E62129F46687577 /* AppDelegate.swift */,
 				C4AE34C883DD96DBF9569AA3 /* FedMemes.entitlements */,
+				DF2F440051B31729F5C2A56F /* LaunchScreen.storyboard */,
 			);
 			path = FedMemes;
 			sourceTree = "<group>";
@@ -223,6 +226,7 @@
 			buildConfigurationList = BAF6D0A8C37BC04EB5B4D058 /* Build configuration list for PBXNativeTarget "FedMemes" */;
 			buildPhases = (
 				7005029980E82112E5DE6A90 /* Sources */,
+				7D66BC649A59EFD657CEAF9F /* Resources */,
 				30FBCB16EA444F37FFBED046 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -281,14 +285,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					3553F53B4F6F6B41EA90CBE0 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					9E3C7D51F9FBD91B27FD85AD = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -306,7 +308,6 @@
 			packageReferences = (
 				04B4762E7BDB6B19076B0331 /* XCRemoteSwiftPackageReference "Nuke" */,
 			);
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -316,6 +317,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D66BC649A59EFD657CEAF9F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				926E9F4ED10B3AE297B91D93 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		130ACC12A31E9171F714C496 /* Sources */ = {
@@ -400,7 +412,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.fedmemes.app.messages;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -441,6 +453,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				FED_MEMES_API_BASE_URL = "http://127.0.0.1:8000";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -455,6 +468,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.9;
@@ -483,7 +497,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = FedMemesMessages/FedMemesMessages.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4LMG5HM5UV;
 				INFOPLIST_FILE = FedMemesMessages/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -492,7 +506,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.fedmemes.app.messages;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -511,7 +525,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.fedmemes.app;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -522,7 +536,7 @@
 				CODE_SIGN_ENTITLEMENTS = FedMemes/FedMemes.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4LMG5HM5UV;
 				INFOPLIST_FILE = FedMemes/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -530,7 +544,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.fedmemes.app;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -571,6 +585,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				FED_MEMES_API_BASE_URL = "http://127.0.0.1:8000";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -592,6 +607,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;

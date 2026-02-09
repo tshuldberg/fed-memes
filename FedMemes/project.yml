@@ -21,6 +21,7 @@ targets:
           - Assets.xcassets
     resources:
       - FedMemes/Assets.xcassets
+      - FedMemes/LaunchScreen.storyboard
     info:
       path: FedMemes/Info.plist
       properties:
@@ -28,6 +29,7 @@ targets:
         FED_MEMES_API_BASE_URL: $(FED_MEMES_API_BASE_URL)
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
+        UILaunchStoryboardName: LaunchScreen
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     settings:
@@ -37,6 +39,7 @@ targets:
         DEVELOPMENT_TEAM: ""
         INFOPLIST_FILE: FedMemes/Info.plist
         CODE_SIGN_ENTITLEMENTS: FedMemes/FedMemes.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
     dependencies:
       - target: FedMemesMessages
         embed: true
@@ -49,11 +52,9 @@ targets:
         excludes:
           - Info.plist
           - Assets.xcassets
-          - MainInterface.storyboard
       - path: Shared
     resources:
       - FedMemesMessages/Assets.xcassets
-      - FedMemesMessages/MainInterface.storyboard
     info:
       path: FedMemesMessages/Info.plist
       properties:
@@ -64,7 +65,6 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.message-payload-provider
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessagesViewController
-          NSExtensionMainStoryboard: MainInterface
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.fedmemes.app.messages
@@ -73,6 +73,7 @@ targets:
         INFOPLIST_FILE: FedMemesMessages/Info.plist
         CODE_SIGN_ENTITLEMENTS: FedMemesMessages/FedMemesMessages.entitlements
         APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1"
     dependencies:
       - package: Nuke
 

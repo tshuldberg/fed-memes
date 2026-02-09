@@ -444,3 +444,55 @@
 - [ ] Run extension manually in Messages simulator and on a connected iPhone
 - [ ] Verify end-to-end send behavior against a reachable API host with real media URLs
 - [ ] Prepare first TestFlight build once signing/team identifiers are finalized
+
+---
+
+## 2026-02-09 - Makefile Poetry Runtime Fix
+
+**Session Type**: Development/Tooling
+**Participants**: Trey + Codex
+**Commits**: None
+
+### Objectives
+- Fix `make dev` failure when Django is installed in Poetry virtualenv but not system Python.
+
+### Changes Made
+- Updated `Makefile` to run project commands through Poetry by default:
+  - `PYTHON := poetry run python`
+  - `pytest`, `ruff`, `black`, and `isort` targets now run through `poetry run`
+
+### Validation
+- ✅ `make -n dev` now resolves to:
+  - `poetry run python manage.py runserver`
+- ⚠️ `make migrate` from this tool environment remains blocked by sandbox network restrictions when connecting to local Postgres (`127.0.0.1:5432`).
+
+### Next Steps
+- [ ] Run `docker compose up -d` locally if PostgreSQL is not running
+- [ ] Run `make migrate`
+- [ ] Run `make dev`
+
+---
+
+## 2026-02-09 - Local LAN Host Fix for iPhone Testing
+
+**Session Type**: Development/Debugging
+**Participants**: Trey + Codex
+**Commits**: None
+
+### Objectives
+- Resolve iPhone connectivity error during iMessage extension testing:
+  - `DisallowedHost` for `192.168.5.86:8000`
+
+### Changes Made
+- Updated local Django settings to allow LAN hosts in development:
+  - `fed_memes/settings/local.py`
+  - set `ALLOWED_HOSTS = ["*"]` (local settings only)
+
+### Validation
+- ✅ Verified settings load as expected:
+  - `DEBUG=True`
+  - `ALLOWED_HOSTS=['*']`
+
+### Next Steps
+- [ ] Restart local Django server with LAN bind (`0.0.0.0:8000`)
+- [ ] Re-open iMessage extension on iPhone and verify trending/search results load
