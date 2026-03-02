@@ -276,8 +276,97 @@ Update after every development session using the workspace timeline entry templa
 See `docs/plan/00-project-overview.md` for the full project vision and stage breakdown.
 Each stage has its own detailed requirements document (01 through 07).
 
+## Architecture Diagrams
+
+**Full reference:** @.claude/docs/data-models.md (erDiagram, system flowchart, pipeline flow, API endpoint map)
+
+### Data Model (Quick Reference)
+
+```mermaid
+erDiagram
+    Category ||--o{ Meme : "has many"
+    Category ||--o{ Category : "parent"
+    Meme ||--o{ MemeTag : "tagged via"
+    Tag ||--o{ MemeTag : "tagged via"
+    Meme ||--o{ MediaVariant : "has variants"
+```
+
+**5 implemented models** (all inherit BaseModel with UUID PK, timestamps, soft-delete):
+- **Category** -- hierarchical content grouping (self-referential parent)
+- **Tag** -- content tags with denormalized usage_count
+- **Meme** -- core content entity (media URLs, dimensions, ratings, status, analytics)
+- **MemeTag** -- M2M through-table (tracks source: manual/auto/user, primary flag)
+- **MediaVariant** -- transcoded renditions per meme (format x quality matrix)
+
+## Context7 — Live Documentation
+
+When writing or modifying code that uses external libraries, automatically use Context7 MCP tools (`resolve-library-id` → `query-docs`) to fetch current documentation instead of relying on training data.
+
+**Pre-resolved library IDs for this project:**
+- Django: `/djangoproject/django`
+- DRF: `/encode/django-rest-framework`
+- Celery: `/celery/celery`
+- Meilisearch: `/meilisearch/meilisearch`
+- discord.js: `/discordjs/discord.js`
+
+Use when: implementing library APIs, upgrading dependencies, debugging API behavior, writing framework configuration.
+Skip when: pure business logic, editing docs/config with no framework dependency.
+
+## Parallel Agent Work
+
+This project participates in the workspace plan queue system. See `/Users/trey/Desktop/Apps/CLAUDE.md` for the full Plan Queue Protocol.
+
+### Worktree Setup
+- Bootstrap: `.cmux/setup` handles env symlinks and dependency installation
+- Branch naming: `plan/[plan-name]` for plan-driven work, `feature/[name]` for ad-hoc
+
+### File Ownership Boundaries
+When multiple agents work on this project simultaneously, use these boundaries to avoid conflicts:
+
+| Agent Role | Owned Paths |
+|------------|-------------|
+| Backend | `fed_memes/` (Django project settings), `core/`, `memes/`, `pyproject.toml`, `Makefile`, `docker-compose.yml` |
+| iOS | `FedMemes/` (main app, iMessage extension, keyboard extension, shared framework) |
+| Bot | `bot/` (Discord bot -- TypeScript/discord.js) |
+| SDK | `sdk/` (Web SDK -- vanilla JS picker widget) |
+| Tests | Backend: `memes/tests/`, `core/tests/`; iOS: `FedMemes/` test targets; Bot: `bot/` test files |
+| Docs | `timeline.md`, `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` |
+
+**Rules:**
+- Each file belongs to exactly one zone
+- Never have two agents editing the same file simultaneously
+
+### Conflict Prevention
+- Check which files other active plans target before starting (read `docs/plans/active/*.md`)
+- If your scope overlaps with an active plan, coordinate or wait
+- After completing work, run the relevant test suite (`make test`, `xcodebuild test`, or `cd bot && npm test`) before marking the plan done
+
+### Agent Teams Strategy
+When `/dispatch` detects 2+ plans targeting this project with overlapping scope, it creates an Agent Team instead of parallel subagents. Custom agent definitions from `/Users/trey/Desktop/Apps/.claude/agents/` are available:
+- `plan-executor` — Execute plan phases with testing and verification
+- `test-writer` — Write tests without modifying source code
+- `docs-agent` — Update documentation (CLAUDE.md, timeline, diagrams)
+- `reviewer` — Read-only code review and quality gates (uses Sonnet)
+
 ## Workspace Skills
 
 - `/daily-report-ops` — Daily/ad-hoc reporting (workspace skill)
 - `/research-app` — Codebase analysis (workspace skill)
 - `/onboard-new-app` — New project onboarding (workspace skill)
+
+
+## Writing Style
+- Do not use em dashes in documents or writing.
+
+
+### Code Intelligence
+
+Prefer LSP over Grep/Read for code navigation - it's faster, precise, and avoids reading entire files:
+- `workspaceSymbol` to find where something is defined
+- `findReferences` to see all usages across the codebase
+- `goToDefinition` / `goToImplementation` to jump to source
+- `hover` for type info without reading the file
+
+Use Grep only when LSP isn't available or for text/pattern searches (comments, strings, config).
+
+After writing or editing code, check LSP diagnostics and fix errors before proceeding.

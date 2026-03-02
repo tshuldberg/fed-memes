@@ -14,11 +14,19 @@
 
 ### File Ownership
 When using agent teams, assign clear file ownership:
-- **Backend agent:** `fed_memes/`, `core/`, `memes/`, `pyproject.toml`, `Makefile`
-- **iOS agent:** `FedMemes/` (all Swift sources)
-- **Bot agent:** `bot/` (Discord bot)
-- **SDK agent:** `sdk/` (Web SDK)
-- **Docs agent:** `timeline.md`, `docs/`, `README.md`
+
+| Agent Role | Owned Paths |
+|------------|-------------|
+| Backend | `fed_memes/` (Django project settings), `core/`, `memes/`, `pyproject.toml`, `Makefile`, `docker-compose.yml` |
+| iOS | `FedMemes/` (main app, iMessage extension, keyboard extension, shared framework) |
+| Bot | `bot/` (Discord bot -- TypeScript/discord.js) |
+| SDK | `sdk/` (Web SDK -- vanilla JS picker widget) |
+| Tests | Backend: `memes/tests/`, `core/tests/`; iOS: `FedMemes/` test targets; Bot: `bot/` test files |
+| Docs | `timeline.md`, `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` |
+
+**Rules:**
+- Each file belongs to exactly one zone
+- Never have two agents editing the same file simultaneously
 
 ### Task Decomposition
 - Break work into self-contained tasks per stage document
@@ -47,3 +55,29 @@ When using agent teams, assign clear file ownership:
   - `docs/testing/technical-tester-setup.md`
   - `docs/testing/local-xcode-iphone-setup.md`
 - Required tester validation flow: open Messages, tap `+`, open `Fed Memes`, search, and send a meme/image.
+
+## Context7 — Live Documentation
+
+Automatically use Context7 MCP to fetch current library docs when writing code that uses external frameworks. Pre-resolved IDs:
+- Django: `/djangoproject/django`
+- DRF: `/encode/django-rest-framework`
+- Celery: `/celery/celery`
+- Meilisearch: `/meilisearch/meilisearch`
+- discord.js: `/discordjs/discord.js`
+
+
+## Writing Style
+- Do not use em dashes in documents or writing.
+
+
+### Code Intelligence
+
+Prefer LSP over Grep/Read for code navigation - it's faster, precise, and avoids reading entire files:
+- `workspaceSymbol` to find where something is defined
+- `findReferences` to see all usages across the codebase
+- `goToDefinition` / `goToImplementation` to jump to source
+- `hover` for type info without reading the file
+
+Use Grep only when LSP isn't available or for text/pattern searches (comments, strings, config).
+
+After writing or editing code, check LSP diagnostics and fix errors before proceeding.
